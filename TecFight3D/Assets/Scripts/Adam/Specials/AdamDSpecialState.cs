@@ -57,15 +57,15 @@ public class AdamDSpecialState : IFighterState
             //Debug.Log("helo");
             fsm.SetState(new JumpState());
         }
-        if (fsm.fip.AttackPressed())
+        if (fsm.input.Attack)
         {
             fsm.SetStateAttack(fsm.getAttack.GetAttack());
         }
-        if (fsm.fip.StrongPressed())
+        if (fsm.input.Strong)
         {
             fsm.SetStateAttack(fsm.getAttack.GetStrong());
         }
-        if (fsm.fip.SpecialPressed())
+        if (fsm.input.Special)
         {
             fsm.SetState(fsm.specialManager.GetSpecial());
         }

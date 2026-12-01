@@ -29,7 +29,7 @@ public class AirState : IFighterState
             return;
         }
 
-        if (fsm.fip.AttackPressed())
+        if (fi.Attack)
         {
             AttackObject attack = fsm.getAttack.GetAttack();
 
@@ -39,7 +39,7 @@ public class AirState : IFighterState
             return;
         }
 
-        if (fsm.fip.SpecialPressed())
+        if (fi.Special)
         {
             fsm.SetState(fsm.specialManager.GetSpecial());
             return;
