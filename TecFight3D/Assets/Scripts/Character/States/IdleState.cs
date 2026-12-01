@@ -56,15 +56,16 @@ public class IdleState : IFighterState
             //Debug.Log("helo");
             fsm.SetState(new JumpState());
         }
-        if (fip.AttackPressed())
+        if (fi.Attack)
         {
             fsm.SetStateAttack(fsm.getAttack.GetAttack());
         }
-        if (fip.StrongPressed())
+        if (fi.Strong)
         {
+            Debug.Log("why");
             fsm.SetStateAttack(fsm.getAttack.GetStrong());
         }
-        if(fip.SpecialPressed())
+        if(fi.Special)
         {
             Debug.Log(fsm.specialManager);
             fsm.SetState(fsm.specialManager.GetSpecial());

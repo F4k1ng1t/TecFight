@@ -56,19 +56,19 @@ public class RunState : IFighterState
             idleFrames = 0;
         }
 
-        if (fsm.fip.SpecialPressed())
+        if (fsm.input.Special)
         {
             fsm.SetState(fsm.specialManager.GetSpecial());
             return;
         }
 
-        if (fsm.fip.StrongPressed())
+        if (fsm.input.Strong)
         {
             fsm.SetStateAttack(fsm.getAttack.GetStrong());
             return;
         }
 
-        if (fsm.fip.AttackPressed())
+        if (fsm.input.Attack)
         {
             fsm.SetStateAttack(fsm.getAttack.GetAttack());
             return;

@@ -64,7 +64,7 @@ public class ShieldState : IFighterState
         {
             fsm.SetState(new JumpState());
         }
-        if (fsm.fip.AttackPressed())
+        if (fi.Attack)
         {
             fsm.SetStateAttack(fsm.getAttack.GetGrab());
             return;

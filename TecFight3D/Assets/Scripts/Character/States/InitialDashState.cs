@@ -46,18 +46,10 @@ public class InitialDashState : IFighterState
             }
         }
 
-        if (fsm.fip.AttackPressed())
+        if (fsm.input.Attack)
         {
             fsm.SetStateAttack(fsm.getAttack.GetAttack());
             return;
-        }
-        if (fsm.fip.StrongPressed())
-        {
-            fsm.SetStateAttack(fsm.getAttack.GetStrong());
-        }
-        if (fsm.fip.SpecialPressed())
-        {
-            fsm.SetState(fsm.specialManager.GetSpecial());
         }
 
         if (fsm.input.Shield)
