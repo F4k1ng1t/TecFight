@@ -61,6 +61,8 @@ public class FighterECB : MonoBehaviour
     private void FixedUpdate()
     {
         CheckGround();
+        //characters stuck on ledge are not grounded (which checks in hindsight)
+        //Debug.Log(gameObject.name + " is Grounded: " + IsGrounded);
     }
 
     public Vector3 Move(Vector3 displacement)
@@ -129,6 +131,15 @@ public class FighterECB : MonoBehaviour
             // One-way platforms are handled separately.
             if (platform != null)
                 continue;
+
+            if (hit.point.x > CenterPosition.x)
+            {
+                transform.position += Vector3.left * 0.03f;
+            }
+            if (hit.point.x < CenterPosition.x)
+            {
+                transform.position += Vector3.right * 0.03f;
+            }
 
             float safeDistance = Mathf.Max(0f, hit.distance - skinWidth);
             allowedDistance = Mathf.Min(allowedDistance, safeDistance);
