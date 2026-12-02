@@ -56,6 +56,14 @@ public class CharacterAnimator : MonoBehaviour
         //notes: this doesn't work for the looping animations as they restart from 0 before they ever exceed 1
         return animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f;
     }
+    public void PauseAnimation()
+    {
+        animator.speed = 0f;
+    }
+    public void UnpauseAnimation()
+    {
+        animator.speed = 1f;
+    }
     public bool IsAnimationFinished(string animationName)
     {
         if (!animator)

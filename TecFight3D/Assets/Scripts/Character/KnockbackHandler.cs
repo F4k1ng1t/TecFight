@@ -1,24 +1,25 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(HitPauseHandler))]
 public class KnockbackHandler : MonoBehaviour
 {
     const float knockbackDecay = 0.9f;
+
     [SerializeField] private float totalHealth = 100;
     [SerializeField] private float damage = 0;
-    [SerializeField] AudioClip hitSound;
-    private Image healthSlider;
-    private float currentHealth;
-    private FighterStateMachine fsm;
-    private FighterPhysics physics;
+    [SerializeField] private AudioClip hitSound;
 
-    private float lastHitboxTimestamp;
+    private Image healthSlider;
+    private FighterStateMachine fsm;
+    private HitPauseHandler hitPause;
+
+    private float lastHitboxTimestamp = float.NegativeInfinity;
 
     private void Start()
     {
         fsm = GetComponent<FighterStateMachine>();
-        physics = GetComponent<FighterPhysics>();
+        hitPause = GetComponent<HitPauseHandler>();
     }
 
     public void SetHealthBar(Image healthBar)
@@ -29,7 +30,7 @@ public class KnockbackHandler : MonoBehaviour
             healthSlider.fillAmount = damage / totalHealth;
     }
 
-    public void OnHit(Vector3 knockback, float deltDamage, float timeStamp, float scaling)
+    public void OnHit(Vector3 knockback, float deltDamage, float timeStamp, float scaling, FighterStateMachine attacker = null)
     {
         if (timeStamp <= lastHitboxTimestamp)
             return;
@@ -43,26 +44,29 @@ public class KnockbackHandler : MonoBehaviour
         {
             fsm.sheildHealth -= deltDamage;
             return;
-            //mayhaps add a sheild hit sound
         }
-        //fsm.SetDirection(-player.direction); //sets the direction opposite the hitting players direction
+
         fsm.fighterAudio.PlayOneShot(hitSound);
         fsm.onDamageTaken.Invoke(deltDamage);
+
         damage += deltDamage;
 
         float knockbackStrength = knockback.magnitude + (2 * (scaling * damage));
         Vector3 knockbackVelocity = knockback.normalized * knockbackStrength;
 
-        fsm.SetState(new HitStunState(knockbackVelocity));
+        hitPause.PauseVictim(knockbackVelocity);
 
-        //physics.AddForce(knockbackVelocity, ForceMode.VelocityChange);
+        if (attacker != null && attacker != fsm)
+            attacker.hitPause.PauseAttacker();
 
         if (healthSlider != null)
             healthSlider.fillAmount = damage / totalHealth;
     }
+
     public void TakeDamage(float amount)
     {
         damage += amount;
+
         if (healthSlider != null)
             healthSlider.fillAmount = damage / totalHealth;
     }

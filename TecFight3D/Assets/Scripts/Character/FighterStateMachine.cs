@@ -17,6 +17,7 @@ public class FighterStateMachine : MonoBehaviour
     public FighterAudio fighterAudio;
     [Tooltip("the character's attributes.")]
     public CharacterObject charObj;
+    public HitPauseHandler hitPause;
 
     public int direction = 1;
     public int currentDJC;
@@ -52,6 +53,7 @@ public class FighterStateMachine : MonoBehaviour
         getAttack = GetComponent<GetAttackObject>();
         currentDJC = charObj.doubleJumpCount;
         ecb = GetComponent<FighterECB>();
+        hitPause = GetComponent<HitPauseHandler>();
         if(!fighterAudio)
             fighterAudio = gameObject.GetComponent<FighterAudio>();
         if (specialManager == null)
@@ -61,11 +63,18 @@ public class FighterStateMachine : MonoBehaviour
 
     private void Update()
     {
+        if (hitPause.IsPaused)
+            return;
         currentState?.Update();
     }
 
     private void FixedUpdate()
     {
+        if (hitPause.IsPaused)
+        {
+            hitPause.Tick();
+            return;
+        }
         // 1. Let the current state update its movement and velocity.
         currentState?.FixedUpdate();
 
@@ -120,6 +129,7 @@ public class FighterStateMachine : MonoBehaviour
 
     public void ApplyAirMovement()
     {
+        
         if (!airMovementEnabled || physics == null)
             return;
 

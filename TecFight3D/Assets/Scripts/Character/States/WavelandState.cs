@@ -10,7 +10,7 @@ public class WavelandState : IFighterState
     public void Enter(FighterStateMachine f)
     {
         fsm = f;
-
+        fsm.hasAirdodge = true;
         fsm.animator?.PlayAnimation("DodgeLand");
     }
 
@@ -26,6 +26,7 @@ public class WavelandState : IFighterState
         if (WavelandFrames >= WAVELAND_LENGTH)
         {
             fsm.SetState(new IdleState());
+
         }
         if (!fsm.ecb.IsGrounded)
         {
@@ -36,5 +37,6 @@ public class WavelandState : IFighterState
 
     public void Exit()
     {
+
     }
 }
