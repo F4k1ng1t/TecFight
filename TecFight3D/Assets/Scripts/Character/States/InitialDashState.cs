@@ -8,7 +8,7 @@ public class InitialDashState : IFighterState
     private int frames;
     private int dashDirection;
 
-    private const int DASH_LENGTH = 20;
+    private const int DASH_LENGTH = 10;
     private const float INPUT_THRESHOLD = 0.2f;
     private const float FLICK_THRESHOLD = 0.5f;
 
